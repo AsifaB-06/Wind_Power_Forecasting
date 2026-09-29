@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Power Forecasting Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Operational Forecasting</p>
+                <h1>Wind Power Forecasting Dashboard</h1>
+                <p class="subtitle">A professional forecasting interface for wind generation monitoring, batch scenario
+                    simulation, and historical accuracy analysis.</p>
+                <a class="btn-link" href="home.html">
+                    <i class="fas fa-home"></i> Go to Home
+                </a>
+                <a class="btn-link" href="forecast-actual.html">
+                    <i class="fas fa-history"></i> Forecast vs Actual
+                </a>
+            </div>
+            <div class="header-meta">
+                <div class="meta-card">
+                    <span>Model Status</span>
+                    <strong>Live</strong>
+                </div>
+                <div class="meta-card">
+                    <span>Data Source</span>
+                    <strong>SCADA + Weather</strong>
+                </div>
+                <div class="meta-card">
+                    <span>Last Updated</span>
+                    <strong>Just now</strong>
+                </div>
+                <div class="meta-card meta-link-card">
+                    <span>Weather Map</span>
+                    <strong>Windy.com</strong>
+                    <a class="btn-link" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> Open Windy
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <span class="summary-label">Model Accuracy</span>
+                <strong>97.5%</strong>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Mean Absolute Error</span>
+                <strong>90 kW</strong>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">R² Score</span>
+                <strong>0.984</strong>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Forecast Horizon</span>
+                <strong>Next 24 hours</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-column">
+                <div class="card card-panel active-model-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-microchip"></i> Forecasting Model</h2>
+                        <p>Select active artificial intelligence model for prediction.</p>
+                    </div>
+                    <div class="model-selector-group">
+                        <button type="button" class="model-select-btn active" data-model="xgboost">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <strong>XGBoost Regressor</strong>
+                                <span>MAE: 90.0 kW (Recommended)</span>
+                            </div>
+                        </button>
+                        <button type="button" class="model-select-btn" data-model="lstm">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <strong>LSTM Neural Network</strong>
+                                <span>MAE: 138.2 kW (Sequence Mode)</span>
+                            </div>
+                        </button>
+                        <button type="button" class="model-select-btn" data-model="ensemble">
+                            <i class="fas fa-layer-group"></i>
+                            <div>
+                                <strong>Hybrid Ensemble Blend</strong>
+                                <span>MAE: 88.2 kW (Blended)</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card card-panel">
+                    <div class="card-header">
+                        <h2><i class="fas fa-sliders-h"></i> Input Parameters</h2>
+                        <p>Enter current operating conditions to generate a production forecast.</p>
+                    </div>
+                    <form id="forecastForm">
+                        <div class="form-group">
+                            <label>Wind Speed (m/s)</label>
+                            <input type="number" id="windSpeed" step="0.1" placeholder="8.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Theoretical Power Curve (kWh)</label>
+                            <input type="number" id="theoreticalPower" step="10" placeholder="2050" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Wind Direction (°)</label>
+                            <input type="number" id="windDirection" step="1" placeholder="225" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Timestamp</label>
+                            <input type="datetime-local" id="timestamp" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Power Output (kW)</label>
+                            <input type="number" id="lastPower" step="10" placeholder="1850" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-play-circle"></i> Generate Forecast
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="dashboard-column dashboard-right">
+                <div class="card card-panel result-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-bar"></i> Prediction Result</h2>
+                        <p>Live forecast output for the entered parameters.</p>
+                    </div>
+                    <div id="result" class="result-container">
+                        <div class="result-placeholder">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Enter values and submit to see the predicted power output.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-panel">
+                    <div class="card-header">
+                        <h2><i class="fas fa-cloud-sun"></i> Current Weather</h2>
+                        <p>Live weather summary from OpenWeather for the selected city.</p>
+                    </div>
+                    <div id="weatherSummary" class="result-container">
+                        <div class="result-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading weather summary...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-panel">
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock"></i> 24-Hour Forecast</h2>
+                        <p>Generate day-ahead generation projections for operational planning.</p>
+                    </div>
+                    <a href="forecast-24hr.html" class="btn-link">
+                        <i class="fas fa-arrow-right"></i> Open 24-Hour Forecast Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

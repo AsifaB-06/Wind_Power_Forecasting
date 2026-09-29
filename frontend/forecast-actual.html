@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecast vs Actual | Wind Power Forecasting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="analytics-page">
+    <div class="container">
+        <header class="analytics-hero">
+            <nav class="analytics-nav" aria-label="Page navigation">
+                <a class="analytics-back-link" href="dashboard.html">
+                    <i class="fas fa-arrow-left"></i>
+                    Dashboard
+                </a>
+                <a class="analytics-back-link" href="home.html">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+            </nav>
+            <div class="analytics-hero-grid">
+                <div>
+                    <p class="eyebrow">Performance Analytics</p>
+                    <h1>Forecast vs Actual</h1>
+                    <p class="subtitle">Compare modeled output with actual generation to evaluate short-term forecasting accuracy and spot operating patterns.</p>
+                </div>
+                <div class="analytics-status-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <span>Historical Data</span>
+                        <strong id="chartStatus">Loading</strong>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="analytics-metrics" aria-label="Forecast performance summary">
+            <div class="analytics-metric-card">
+                <span>Data Points</span>
+                <strong id="metricDataPoints">--</strong>
+            </div>
+            <div class="analytics-metric-card">
+                <span>Average Gap</span>
+                <strong id="metricAverageGap">--</strong>
+            </div>
+            <div class="analytics-metric-card">
+                <span>Peak Actual</span>
+                <strong id="metricPeakActual">--</strong>
+            </div>
+            <div class="analytics-metric-card">
+                <span>Latest Reading</span>
+                <strong id="metricLatestReading">--</strong>
+            </div>
+        </section>
+
+        <div class="card card-chart forecast-page-card">
+            <div class="analytics-card-head">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> Forecast vs Actual</h2>
+                    <p>Modeled and observed power output plotted across the historical window.</p>
+                </div>
+                <div class="chart-toolbar" aria-label="Chart legend">
+                    <span><i class="forecast-key"></i> XGBoost Forecast</span>
+                    <span><i class="lstm-key"></i> LSTM Forecast</span>
+                    <span><i class="actual-key"></i> Actual Power</span>
+                </div>
+            </div>
+            <div class="chart-range-controls" aria-label="Select historical view">
+                <button class="range-button active" data-window="7d">Last 7 Days</button>
+                <button class="range-button" data-window="30d">Last 30 Days</button>
+                <button class="range-button" data-window="90d">Last 90 Days</button>
+                <button class="range-button" data-window="all">Full History</button>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="forecastChart"></canvas>
+            </div>
+            <div class="analytics-chart-footer">
+                <span><i class="fas fa-circle-info"></i> Power values are shown in kW.</span>
+                <span id="chartUpdatedAt">Waiting for historical data</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
