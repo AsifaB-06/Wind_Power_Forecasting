@@ -474,10 +474,10 @@ async function predictSingle(event) {
             // Display result with animation
             resultDiv.innerHTML = `
                 <div class="prediction-value success">${result.predicted_power_kw.toFixed(1)} <span class="prediction-unit">kW</span></div>
-                <div style="margin-top: 15px; color: var(--text-secondary); font-size: 14px;">
+                <div style="margin-top: 15px; color: var(--text-secondary); font-size: 14px; width: 100%; text-align: center;">
                     <i class="fas fa-calendar-alt"></i> ${new Date(result.timestamp).toLocaleString()}
                 </div>
-                <div style="margin-top: 10px; font-size: 13px; color: var(--text-light); display: flex; gap: 20px; justify-content: center;">
+                <div style="margin-top: 10px; font-size: 13px; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; width: 100%;">
                     <span><i class="fas fa-wind"></i> ${result.wind_speed} m/s</span>
                     <span><i class="fas fa-bolt"></i> ${requestData.theoretical_power} kWh</span>
                     <span><i class="fas fa-compass"></i> ${requestData.wind_direction}°</span>
@@ -562,17 +562,17 @@ async function batchForecast() {
             // Display results with enhanced styling
             batchResultsDiv.innerHTML = `
                 <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: var(--glass-bg); border-radius: 12px;">
-                    <i class="fas fa-chart-line" style="font-size: 2.7rem; color: #2563eb; margin-bottom: 14px;"></i><br>
-                    <strong style="color: var(--text-primary); font-size: 2rem;">24-Hour Wind Power Forecast</strong><br>
-                    <small style="color: var(--text-light); font-size: 1.15rem;">Generated ${new Date().toLocaleString()}</small>
+                    <i class="fas fa-chart-line" style="font-size: 2.2rem; color: #2563eb; margin-bottom: 10px;"></i><br>
+                    <strong style="color: var(--text-primary); font-size: clamp(1.3rem, 4vw, 2rem);">24-Hour Wind Power Forecast</strong><br>
+                    <small style="color: var(--text-light); font-size: 0.95rem;">Generated ${new Date().toLocaleString()}</small>
                 </div>
                 ${results.predictions.map((pred, index) => `
                     <div class="forecast-item" style="animation: fadeInUp 0.5s ease-out ${index * 0.05}s both;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-clock" style="color: var(--text-light);"></i>
+                        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                            <i class="fas fa-clock" style="color: var(--text-light); flex-shrink: 0;"></i>
                             <span class="forecast-time">${new Date(pred.timestamp).toLocaleString()}</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px 15px;">
                             <span class="forecast-power">${pred.predicted_power_kw.toFixed(1)} kW</span>
                             <span style="color: var(--text-light); font-size: 0.9rem;">
                                 <i class="fas fa-wind"></i> ${pred.wind_speed} m/s
